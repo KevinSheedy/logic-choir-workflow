@@ -7,6 +7,9 @@ sidebar:
 
 Newest first. Record **what changed and why**, not just what you did.
 
+## 2026-12-06
+- Added a first ingest step: trim the start and end of the raw concert recording with **LosslessCut** before editing. It's a lossless copy (`ffmpeg -c copy` under the hood), so the 32-bit float audio is untouched, and it's quicker and safer than exporting from Logic. Added a `01_trimmed/` folder. See [Trim the start and end](/logic-choir-workflow/ingest/trim-start-and-end/).
+
 ## 2026-10-09
 - Bought **LiquidSonics Seventh Heaven** (Bricasti M7 recreation) as the main reverb. Next: run the [evaluation protocol](/logic-choir-workflow/reverb/evaluation-protocol/) against ChromaVerb and Space Designer to pick a hall preset. See [Current choice](/logic-choir-workflow/reverb/third-party-options/#-current-choice).
 - Levels and applause: our applause is always louder than the singing, so *Normalize Region Gain* was setting levels from claps. The new workflow:

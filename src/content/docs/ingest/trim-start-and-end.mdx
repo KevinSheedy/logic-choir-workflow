@@ -1,0 +1,47 @@
+---
+title: Trim the start and end
+description: Losslessly cutting the pre-concert and post-concert audio off the raw recording with LosslessCut.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The Zoom usually runs for a while before the first song and after the last applause. Cut those off **before doing anything else**. The trimmed file then becomes the source for everything that follows: the quick review copy for the group and the proper edit in Logic.
+
+This is a **pure cut, with no processing**. The audio between the cut points stays bit-for-bit identical to the original.
+
+## Tool: LosslessCut
+[LosslessCut](https://github.com/mifi/lossless-cut) is a free, open-source front end for `ffmpeg -c copy`. It copies the audio samples straight across without re-encoding, so the 32-bit float data stays untouched. It's mostly used for video, but it handles WAV files fine.
+
+```sh
+brew install --cask losslesscut
+```
+
+## Steps
+
+<Steps>
+1. **Work on a copy.** Leave the original in `00_raw/` alone (see [Files and backups](/logic-choir-workflow/ingest/files-and-backups/)).
+2. **Open the WAV.** Drag the file from `00_raw/` into LosslessCut.
+3. **Find the start.** Scrub to just before the first sound worth keeping, such as the walk-on, the intro or the first applause. Leave a couple of seconds of room tone; you can tidy it up later in Logic. Press **`I`** to set the cut start.
+4. **Find the end.** Scrub to after the final applause has died away, or a few seconds into it. Press **`O`** to set the cut end.
+5. **Check the export settings.** The output format should be the **same as the input (WAV)**. This is the default.
+6. **Export.** Press **`E`** and save into `01_trimmed/` as `YYYY-MM-DD_Ascolta_Concert_RAW.wav`.
+7. **Verify.** Confirm that the output is still **32-bit float, 48 kHz, stereo** and that its length is what you expect:
+   ```sh
+   ffprobe -hide_banner 01_trimmed/*_RAW.wav
+   ```
+   Look for `pcm_f32le` and `48000 Hz` in the output.
+</Steps>
+
+<Aside type="tip">
+Be generous with the cut points. The aim is to remove minutes of chatter and setup, not to find the exact first breath. Precise starts and fades for each song happen later, in [Finding and cutting songs](/logic-choir-workflow/editing/finding-songs/) and [Fades](/logic-choir-workflow/editing/fades/).
+</Aside>
+
+## Notes
+- LosslessCut's waveform display is basic. For this rough trim, use it to spot where the applause blocks start and stop.
+- Metadata the Zoom writes into the file (BWF info) may not carry over. That doesn't matter for editing.
+- **Why not just trim in Logic?** You could. If you export the region at 32-bit float with no plugins and the gain at 0, the samples are unchanged too. LosslessCut is quicker for this one job and leaves no room for an accidental gain change, dither or a 24-bit export setting.
+
+## To learn
+- [ ] Check whether LosslessCut can show a larger waveform, to make the end applause easier to spot.
