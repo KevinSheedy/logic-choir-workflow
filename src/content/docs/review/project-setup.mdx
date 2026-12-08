@@ -1,0 +1,27 @@
+---
+title: Set up the review project
+description: A separate, throwaway Logic project for the whole-concert review copy.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The review copy gets its **own Logic project**, separate from the main edit. Keep it minimal: one track, no processing apart from a limiter on the Stereo Out.
+
+<Steps>
+1. **New empty project**, saved into `02_logic/` as `YYYY-MM-DD_Ascolta_Review`. In *File → Project Settings → Audio*, set the **sample rate to match the recording** (usually 48 kHz).
+2. **Import** the trimmed WAV from `01_trimmed/` by dragging it onto a new stereo audio track.
+3. **Set one gain for the whole concert, by hand**:
+   - Find the loudest **sung** passage. Ignore the dense blocks on the waveform, which are applause.
+   - Play it and read the peak number above the track's meter. Click the number to reset it before each play.
+   - Set **Gain** in the Region inspector (`I` if it's hidden) so that passage peaks around **−6 dBFS**. The gain you need is −6 minus the measured peak: for example, a peak of −18 needs +12 dB.
+</Steps>
+
+<Aside type="caution" title="Don't use Normalize Region Gain">
+Our applause is louder than the singing, so normalising sets the level from a clap and leaves the singing too quiet. See [Applause and gaps](/logic-choir-workflow/editing/applause-and-gaps/).
+</Aside>
+
+Applause will go above 0 dBFS after this. That's harmless inside Logic, and the limiter added in the next step catches it.
+
+Next: [Edit and bounce](/logic-choir-workflow/review/edit-and-bounce/).

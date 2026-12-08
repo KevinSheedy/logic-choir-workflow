@@ -1,0 +1,29 @@
+---
+title: Edit and bounce
+description: Fades, markers, a track list and a limiter, then bouncing the whole concert as one MP3.
+sidebar:
+  order: 3
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+<Steps>
+1. **Tidy the ends.** Add a short **fade-in (0.5–1 s)** at the start of the region and a **fade-out (3–5 s)** on the final applause, so the file doesn't start or stop abruptly (see [Fades](/logic-choir-workflow/editing/fades/)).
+2. **Leave the middle alone.** Keep everything between the first and last sounds, including announcements, gaps and applause. The group should hear the concert as it happened.
+3. **Mark every song.** Skim the waveform and add a marker at the start of each song (`Option`‑`'`). Rename each marker with the song title. Singing looks like phrased shapes and applause looks like dense blocks.
+4. **Write the track list.** Open the **Marker List** and copy the times into a plain list:
+   ```
+   00:00  Walk-on / intro
+   01:12  Seal Lullaby
+   05:48  …
+   ```
+   Save it in the concert's `notes.md`. The main edit is a separate project, so this list is how the song times carry over to it.
+5. **Make it loud enough for a phone.** Add an **Adaptive Limiter** to the Stereo Out, with *Out Ceiling* at **−1.0 dB** and *True Peak Detection* on. Raise *Gain* until the quieter songs are easy to hear on a phone speaker. Aim for about **−16 LUFS** on the Loudness Meter, but don't fuss. The limiter will squash the loud applause, which is fine for a review copy.
+6. **Bounce.** Set a cycle region over the whole concert (select the region, then `Cmd`‑`U`), then *File → Bounce → Project or Section* (`Cmd`‑`B`):
+   - Tick **MP3** only, at **192 kbps** (about 85 MB for 60 minutes). 320 kbps is about 145 MB.
+   - Mode **Offline**, *Normalize* **off**.
+   - Save into `03_bounces/` as `YYYY-MM-DD_Ascolta_Concert_REVIEW.mp3`. "REVIEW" makes clear it isn't the finished edit.
+7. **Check the MP3.** Listen to the start and end, and skip through it once to check for clicks or missing audio.
+</Steps>
+
+Next: [Share and collect picks](/logic-choir-workflow/review/share-and-collect-picks/).

@@ -7,6 +7,9 @@ sidebar:
 
 Newest first. Record **what changed and why**, not just what you did.
 
+## 2026-12-08
+- Added a **Quick review** section: a whole-concert MP3 with a track list, so the group can choose which songs to edit. It's a separate job from the main edit, on a different day and in its own Logic project (`_Review`), so it has its own section rather than being part of Editing. The main project is now named `_Main`, its setup page moved from Ingest to the start of Editing, and its markers come from the review's track list. Added a *Review copy* section to the concert log template. See [Quick review overview](/logic-choir-workflow/review/overview/).
+
 ## 2026-12-06
 - Added a first ingest step: trim the start and end of the raw concert recording with **LosslessCut** before editing. It's a lossless copy (`ffmpeg -c copy` under the hood), so the 32-bit float audio is untouched, and it's quicker and safer than exporting from Logic. Added a `01_trimmed/` folder. See [Trim the start and end](/logic-choir-workflow/ingest/trim-start-and-end/).
 

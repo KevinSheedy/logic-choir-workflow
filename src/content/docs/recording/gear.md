@@ -20,7 +20,7 @@ A 24-bit file has a fixed ceiling at 0 dBFS. Anything louder is clipped forever.
 - Files are bigger: roughly 1.1 GB per stereo hour at 48 kHz.
 
 :::caution
-Float headroom only helps if Logic keeps the extra data. See [Logic project setup](/logic-choir-workflow/ingest/logic-project-setup/) for how to bring levels down *before* anything clips inside the project.
+Float headroom only helps if Logic keeps the extra data. See [Logic project setup](/logic-choir-workflow/editing/logic-project-setup/) for how to bring levels down *before* anything clips inside the project.
 :::
 
 ## sE Electronics sE8 (pair)

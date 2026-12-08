@@ -15,6 +15,11 @@ Copy this file to `YYYY-MM-DD-venue.md` and fill it in.
 - **Position changes** (songs sung from a different spot, e.g. by the piano):
 - **Room notes** (size, reverb, noises):
 
+## Review copy
+- **Shared** (date, link, who has access):
+- **Group's picks**:
+- **Problem timestamps reported**:
+
 ## Songs selected
 | Song | Start | End | Status | Notes |
 |---|---|---|---|---|

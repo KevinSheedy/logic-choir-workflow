@@ -14,8 +14,8 @@ Raw recordings can't be replaced. Treat them as **read-only originals**.
   2026-09-20_St-Marys/
     00_raw/          ← untouched copies from the SD card (never edit)
     01_trimmed/      ← start/end trimmed losslessly (LosslessCut), the source for all editing
-    02_logic/        ← the Logic project
-    03_bounces/      ← masters (WAV) and share copies (MP3/AAC)
+    02_logic/        ← the Logic projects: _Review (quick review) and _Main (main edit)
+    03_bounces/      ← the review MP3, masters (WAV) and share copies (MP3/AAC)
     notes.md         ← rough notes, timestamps, setlist
 ```
 
